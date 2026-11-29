@@ -63,6 +63,18 @@ Jag valde Helger: 10–18, med öppningstiden från helggrenen och stängningsti
 
 Vad är skillnaden mellan `git restore`, `git revert` och `git reset`? Vilken är säkrast när ändringen redan är pushad?
 
+git restore ångrar ändringar i en fil som du ännu inte har lagt i staging.
+
+git revert skapar en ny commit som ångrar en tidigare commit. Historiken finns kvar.
+
+git reset kan flytta grenen tillbaka till en tidigare commit.
+
+git revert är säkrast när ändringen redan är pushad, eftersom det bevarar historiken som andra kan ha hämtat.
+
+### Varför ska .env inte committas?
+
+En .env-fil kan innehålla lösenord och API-nycklar. Om filen committas och pushas kan andra få tillgång till dem. Uppgifterna kan också finnas kvar i Git-historiken även om filen tas bort.
+
 ## 5. Pull request
 
 Länk till din pull request (på ditt eget repo):
